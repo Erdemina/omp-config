@@ -1,38 +1,41 @@
-setupVersion: 2
+setupVersion: 3
 modelRoles:
   orchestrator: anthropic/claude-opus-5-5:low
   plan: anthropic/claude-opus-5-5:low
-  slow: openai-codex/gpt-6-sol
+  slow: openai-codex/gpt-6.3-astra
   task: anthropic/claude-sonnet-5-5:low
-  smol: anthropic/claude-haiku-4-5:low
-  tiny: anthropic/claude-haiku-4-5:low
-  commit: anthropic/claude-haiku-4-5:low
+  smol: anthropic/claude-haiku-5-5:low
+  tiny: anthropic/claude-haiku-5-5:low
+  commit: anthropic/claude-haiku-5-5:low
   advisor: anthropic/claude-sonnet-5-5:low
   vision: anthropic/claude-sonnet-5-5:low
-  default: openai-codex/gpt-6-astra
+  default: anthropic/claude-fable-5-2:medium
 cycleOrder:
   - default
   - smol
   - slow
-defaultThinkingLevel: minimal
-hideThinkingBlock: false
+defaultThinkingLevel: medium
+hideThinkingBlock: true
 retry:
   modelFallback: false
   usageAwareFallback: false
   fallbackRevertPolicy: never
+  waitForUsageReset: true
 enabledProviders:
   - openai-codex
   - anthropic
 task:
   enableEffort: true
   maxConcurrency: 2
-  maxRuntimeMs: 2700000
-  softRequestBudget: 80
+  maxRuntimeMs: 0
+  softRequestBudget: 300
   showResolvedModelBadge: true
   agentModelOverrides:
     task: "@task"
     scout: "@task"
     sonic: "@smol"
+    opus: "@plan"
+    gpt6: "@slow"
 compaction:
   idleEnabled: true
   idleTimeoutSeconds: 3600
@@ -41,4 +44,17 @@ recap:
 dev:
   autoqaConsent: granted
 codexResets:
-  autoRedeem: "yes"
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+browser:
+  relay: true
+update:
+  auto: true
+claudeResets:
+  autoRedeem5h: "yes"
+  autoRedeemWeekly: "yes"
+  autoRedeemFable: yes
+skills:
+  enableAgentsUser: false
+autolearn:
+  enabled: true

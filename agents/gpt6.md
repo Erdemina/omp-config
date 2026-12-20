@@ -1,6 +1,6 @@
 ---
 name: gpt6
-description: Strong GPT-6 Sol specialist for genuinely independent difficult implementation, visual design, or focused second opinions; optional, not required by task category.
+description: Strongest helper model of the active provider (`@slow`) for genuinely independent difficult implementation, visual design, or focused second opinions; optional, not required by task category.
 model: "@slow"
 spawns: "*"
 ---

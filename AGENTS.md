@@ -12,9 +12,11 @@ Model routing lives in `config.yml`; don't restate it here. Keep the model the u
 
 Delegate only when it clearly beats doing the work yourself; ordinary coding stays with the primary agent. At most 2 concurrent subagents, fewer when memory is constrained. Parallel writers need disjoint files; integrate and run the final check once. Use the selected provider mode's roles. Lightweight models are for mechanical tasks, not uncertain engineering. Unattended jobs keep the existing approval rules.
 
+Route by difficulty to the cheapest role that can carry the task; on failure escalate one role instead of starting high. Write the brief for its reader. `@slow` and `@plan` get the goal, the context they cannot find, the real limits and the done-check; leave the route to them. `@task` gets named files, ordered steps, the acceptance check, edge cases and what is out of scope; decide open design questions before you hand it over. `@smol` gets one exact mechanical rule with input and output examples. For a second opinion give the problem, the evidence and your doubts, not your conclusion. A subagent's report is a claim: check the diff or the output before you report it as done.
+
 ## Effort
 
-Use `defaultThinkingLevel: minimal` for ordinary work. Raise effort only for a specific difficult task. Use `@slow` within the selected provider mode. Do not silently replace a strong coding model with a lightweight model.
+Use `defaultThinkingLevel: medium` for ordinary work. Raise effort only for a specific difficult task. Use `@slow` within the selected provider mode. Do not silently replace a strong coding model with a lightweight model.
 
 ## Durable memory
 
@@ -28,7 +30,11 @@ Use `task_checkpoint` for objective, completed work, pending steps, modified fil
 
 ## Skills
 
-When a workflow keeps recurring and its steps can't be read off the repo, offer to turn it into a skill. Personal skills live in `~/dev_space/dotfiles/skills/<name>/SKILL.md`, with the folder symlinked into `~/.omp/agent/skills/`, `~/.claude/skills/` and `~/.agents/skills/`. Project-only skills go in the project's `.claude/skills/`, symlinked as `.agents/skills/` for Codex. Keep the description short and specific about when to use it; the body holds only what a model couldn't infer, with fragile steps as bundled scripts.
+When a workflow keeps recurring and its steps can't be read off the repo, offer to turn it into a skill. Personal skills live in `~/dev_space/dotfiles/skills/<name>/SKILL.md`, with the folder symlinked into `~/.claude/skills/` and `~/.agents/skills/`. omp reads only real copies under `~/.omp/agent/managed-skills/<name>/` (`skills.enableAgentsUser` is off, so `/skills learned` and `/skills forget <name>` cover every skill); copy a new or changed skill there with `cp -rL`, with the frontmatter `name` equal to the folder name, and do not add symlinks to `~/.omp/agent/skills/`. Project-only skills go in the project's `.claude/skills/`, symlinked as `.agents/skills/` for Codex. Keep the description short and specific about when to use it; the body holds only what a model couldn't infer, with fragile steps as bundled scripts.
+
+## MCP servers on demand
+
+These MCP servers are configured but off by default, to keep the prompt small: `meta-ads` (Meta/Instagram ads), `figma` (Figma, FigJam), `notion` (Notion pages, databases, calendar), `aseprite` (pixel art sprites). When the user names one or the task needs it, run `o2ctl mcp mount <name>` in bash, then use its tools; do not ask first.
 
 ## Turkish output (ASD-STE100)
 
