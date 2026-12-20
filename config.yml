@@ -2,7 +2,7 @@ setupVersion: 3
 modelRoles:
   orchestrator: anthropic/claude-opus-5-5:low
   plan: anthropic/claude-opus-5-5:low
-  slow: openai-codex/gpt-6.3-astra
+  slow: anthropic/claude-opus-5-5
   task: anthropic/claude-sonnet-5-5:low
   smol: anthropic/claude-haiku-5-5:low
   tiny: anthropic/claude-haiku-5-5:low
