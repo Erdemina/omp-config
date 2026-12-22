@@ -8,7 +8,7 @@ OMP_FILES=(
   agents/opus.md
   agents/gpt6.md
   extensions/provider-modes.ts
-  extensions/beyin.ts
+  extensions/erdem-memory.ts
   extensions/lib/modes.ts
   extensions/lib/checkpoint.ts
 )
@@ -20,6 +20,7 @@ OMP_RETIRED_FILES=(
   quota.py
   codex-lane.yml
   extensions/lib/usage.ts
+  extensions/beyin.ts
 )
 
 OMP_LOCK=

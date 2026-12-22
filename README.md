@@ -12,7 +12,7 @@ The repository contains no credentials, sessions, or databases. Authentication r
 | `AGENTS.md` | Global delegation, quota, memory, and output policy. |
 | `agents/opus.md`, `agents/gpt6.md` | Specialist subagents. |
 | `extensions/provider-modes.ts`, `extensions/lib/` | Automatic helper routing and `task_checkpoint`; no custom slash commands. |
-| `extensions/beyin.ts` | Shared-memory hook: index at session start, matching notes per message, one reminder at the end. Does nothing without `~/erdem-memory/bin/beyin`. |
+| `extensions/erdem-memory.ts` | Shared-memory hook: index at session start, matching notes per message, one reminder at the end. Does nothing without `~/erdem-memory/bin/erdem-memory`. |
 | `files.sh`, `install.sh`, `rollback.sh`, `capture.sh`, `scan.sh` | Mirrored-file manifest and safe deployment tools. |
 
 ## Install and rollback

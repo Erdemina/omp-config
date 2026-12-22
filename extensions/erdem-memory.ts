@@ -1,12 +1,13 @@
 // Shared memory (~/erdem-memory): index at session start, matching notes per message,
-// one reminder to record lasting facts. All logic is in the vault's `bin/beyin`; without it this does nothing.
+// one reminder to record finished work. All logic is in the vault's `bin/erdem-memory`; without it this does nothing.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 
-const BEYIN = join(homedir(), "erdem-memory/bin/beyin");
+const PROGRAM = join(homedir(), "erdem-memory/bin/erdem-memory");
+const [COMMAND, ARGS] = process.platform === "win32" ? ["py", ["-3", PROGRAM, "hook"]] : [PROGRAM, ["hook"]];
 const EDITORS = new Set(["edit", "write", "ast_edit"]);
 
 interface HookOutput {
@@ -18,7 +19,7 @@ interface HookOutput {
 function run(payload: Record<string, unknown>): Promise<HookOutput> {
 	// Fail open: a slow or broken memory never holds up a turn.
 	return new Promise(resolve => {
-		const child = execFile(BEYIN, ["hook", "omp"], { timeout: 5000 }, (error, stdout) => {
+		const child = execFile(COMMAND, ARGS, { timeout: 5000 }, (error, stdout) => {
 			try {
 				resolve(error ? {} : JSON.parse(stdout));
 			} catch {
@@ -30,8 +31,8 @@ function run(payload: Record<string, unknown>): Promise<HookOutput> {
 	});
 }
 
-export default function beyin(pi: ExtensionAPI) {
-	if (!existsSync(BEYIN)) return;
+export default function erdemMemory(pi: ExtensionAPI) {
+	if (!existsSync(PROGRAM)) return;
 	let opening = true;
 	let edits = 0;
 	let last: { key: string; text: string } | undefined;
@@ -64,7 +65,7 @@ export default function beyin(pi: ExtensionAPI) {
 			last = { key, text: parts.filter(Boolean).join("\n\n") };
 		}
 		if (!last.text) return;
-		return { message: { customType: "beyin", content: last.text, display: false, attribution: "agent" } };
+		return { message: { customType: "erdem-memory", content: last.text, display: false, attribution: "agent" } };
 	});
 
 	pi.on("tool_result", event => {
