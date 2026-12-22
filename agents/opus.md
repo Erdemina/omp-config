@@ -1,6 +1,6 @@
 ---
 name: opus
-description: Strong Claude Opus 5.5 specialist for a separable difficult architecture, correctness, or review slice when its benefit exceeds delegation cost.
+description: Strong Claude Opus 5.6 specialist for a separable difficult architecture, correctness, or review slice when its benefit exceeds delegation cost.
 model: "@plan"
 spawns: "*"
 ---

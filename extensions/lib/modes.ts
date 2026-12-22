@@ -1,11 +1,11 @@
 export type Mode = "claude" | "codex";
 
 const claude = {
-	default: "anthropic/claude-sonnet-5-5", orchestrator: "anthropic/claude-opus-5-5:low",
-	plan: "anthropic/claude-opus-5-5:low", slow: "anthropic/claude-opus-5-5",
-	task: "anthropic/claude-sonnet-5-5:low", smol: "anthropic/claude-haiku-5-5:low",
+	default: "anthropic/claude-sonnet-5-6", orchestrator: "anthropic/claude-opus-5-6:low",
+	plan: "anthropic/claude-opus-5-6:low", slow: "anthropic/claude-opus-5-6",
+	task: "anthropic/claude-sonnet-5-6:low", smol: "anthropic/claude-haiku-5-5:low",
 	tiny: "anthropic/claude-haiku-5-5:low", commit: "anthropic/claude-haiku-5-5:low",
-	advisor: "anthropic/claude-sonnet-5-5:low", vision: "anthropic/claude-sonnet-5-5:low",
+	advisor: "anthropic/claude-sonnet-5-6:low", vision: "anthropic/claude-sonnet-5-6:low",
 };
 const codex = {
 	// Astra carries judgment and hard work; Sol executes a detailed brief to the letter.
