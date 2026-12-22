@@ -8,6 +8,7 @@ OMP_FILES=(
   agents/opus.md
   agents/gpt6.md
   extensions/provider-modes.ts
+  extensions/beyin.ts
   extensions/lib/modes.ts
   extensions/lib/checkpoint.ts
 )
