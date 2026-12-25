@@ -56,8 +56,26 @@ claudeResets:
   autoRedeemFable: yes
 skills:
   enableAgentsUser: false
+  manualSkills:
+    - unity-*
+    - sprite-animation
+    - pixel-art-*
+    - tt-*
+    - premise-workshop
+    - sitcom-writers-room
+    - character-management
+    - genre-craft
+    - series-continuity
+    - reverse-any-video
+    - style-sampling
+    - hyperframes-cli
+    - hyperframes-registry
+    - algorithmic-art
+    - diorama-worlds
 autolearn:
   enabled: true
 models:
   noJudge: true
   noSpotlight: true
+power:
+  sleepPrevention: idle
