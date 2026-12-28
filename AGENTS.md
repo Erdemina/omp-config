@@ -32,7 +32,7 @@ Pass on only rules the user really gave. For a second opinion give the problem, 
 
 ## Memory
 
-- Shared memory is the private Git repo `~/erdem-memory`. Its `INDEX.md` arrives at session start; read it yourself if it is missing. For non-trivial work open only the matching `user.md`, `machine.md` or `projects/<slug>.md`, and verify a possibly stale fact in the repo.
+- Shared memory is the private Git repo `~/erdem-memory`. Query it instead of reading its files: `erdem-memory ara "question"` (matching sections), `erdem-memory oku <note> ["section"]`, `erdem-memory sql "select ..."` (read-only; run it bare for tables). Open a whole note only to edit it or when starting work on that project. Verify a possibly stale fact in the repo.
 - Write only lasting facts there (rules: its `README.md`). Replace the outdated sentence, link existing docs instead of copying them, keep `INDEX.md` current, then run `~/erdem-memory/sync.sh "<message>"`. Never write secrets or transcripts.
 - Record finished work with `erdem-memory kayit "<done>" --kalan "<left>"`.
 
