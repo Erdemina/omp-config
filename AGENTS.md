@@ -21,7 +21,7 @@ Reply to the user in Turkish, with Simplified Technical English rules: one idea 
 
 ## Delegation
 
-Delegate only when it clearly beats doing the work yourself. At most 2 concurrent subagents, fewer when memory is short. Parallel writers need disjoint files; integrate and run the final check once.
+Delegate only when it clearly beats doing the work yourself. At most 6 concurrent subagents, fewer when memory is short (check `free -h` before going above 2). Parallel writers need disjoint files; integrate and run the final check once.
 
 Use the cheapest helper that can carry the task; on failure go up one level. omp: `@smol`, `@task`, `@slow`/`@plan`. OpenCode: `hizli`, `gorev`, `uzman`.
 - Strong helper: goal, context it cannot find, real limits, done-check. Leave the route to it.
